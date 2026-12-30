@@ -1,17 +1,12 @@
-# 🏙️ Mumbai Real Estate Trends
+# Mumbai real estate trends
 
-An end-to-end Python + Streamlit web app that analyses Mumbai property
-prices — with interactive filters, clean charts, a map, and a
-machine-learning price predictor.
+Explore 1,500 **synthetic** property listings across 20 localities in Streamlit. Use the filters to compare prices, inspect the map and export the rows behind a chart. A separate random forest estimates prices within this simulated dataset.
 
-**Live demo:** deploy it in ~10 minutes with the steps below (free on
-Streamlit Community Cloud).
+## A result you can check
 
-![Stack](https://img.shields.io/badge/Python-3.10%2B-blue)
-![Streamlit](https://img.shields.io/badge/Streamlit-1.36%2B-red)
-![Model](https://img.shields.io/badge/Model-RandomForest-green)
+Filter to **Bandra West**, **2 BHK** and **2023–2025**. The [included CSV](data/mumbai_real_estate.csv) has **19 matching rows** with a median of **₹31,902/sq ft** in `price_per_sqft`. Try removing the BHK filter and compare the sample sizes before interpreting the difference.
 
----
+The predictor trains on the full dataset, even when the charts show a smaller selection. Its test scores measure how well the model fits the generator's assumptions. They cannot establish accuracy for real transactions.
 
 ## What it does
 
@@ -111,44 +106,9 @@ streamlit run app.py
 # -> open http://localhost:8501 in your browser
 ```
 
-### Verified locally (2026-11-18)
+## Optional deployment
 
-- `python -m py_compile app.py generate_data.py` — OK
-- Data: 1,500 rows, 20 localities, 2019–2025, 0 nulls; median ₹1.78 Cr
-- Model (Random Forest, 200 trees, 80/20 split): **R² = 0.922, MAE = ₹0.29 Cr**
-- Sample check: Andheri West, 2 BHK, 950 sqft, 5 yrs old → **₹1.71 Cr**
-- `streamlit run app.py` (Streamlit 1.67.0) — serves **HTTP 200** on localhost
-
----
-
-## Deploy to a live URL (free, ~10 min)
-
-### Option A — Streamlit Community Cloud (recommended)
-
-1. Create a GitHub repo, e.g. `mumbai-real-estate`, and push this folder:
-   ```bash
-   git init
-   git add .
-   git commit -m "Mumbai real estate Streamlit app"
-   git branch -M main
-   git remote add origin https://github.com/<your-username>/mumbai-real-estate.git
-   git push -u origin main
-   ```
-2. Go to **[share.streamlit.io](https://share.streamlit.io)** → sign in with GitHub → **Create app**.
-3. Pick repo `mumbai-real-estate`, branch `main`, main file `app.py` → **Deploy**.
-4. Wait 2–3 minutes. You get a live URL like:
-   `https://mumbai-real-estate-<your-username>.streamlit.app`
-5. Share that link — anyone can open it, no login needed.
-
-> If deploy fails, check the Cloud logs: 99% of the time it is a missing
-> package in `requirements.txt` or a wrong main-file path.
-
-### Option B — Hugging Face Spaces (alternative, also free)
-
-1. huggingface.co → New Space → SDK: **Streamlit** → upload these files.
-2. It builds automatically and gives you a `*.hf.space` URL.
-
----
+For Streamlit Community Cloud, select `thexplorer01/mumbai-real-estate`, branch `main` and entry point `app.py` after review. Keep the CSV and requirements file in their existing locations.
 
 ## Try these first
 
@@ -167,4 +127,4 @@ streamlit run app.py
 
 ## Licence
 
-MIT — free to use, modify and share for learning.
+This project is marked MIT in the original README. A standalone license file is still missing.
