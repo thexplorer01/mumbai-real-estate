@@ -22,42 +22,23 @@ year, price (₹ Cr).
 
 ---
 
-## Dataset — realistic, modelled, honest
+## Dataset and assumptions
 
-`data/mumbai_real_estate.csv` — **1,500 listings, 20 localities, 2019–2025**.
-
-Real listing sites block scraping and their data goes stale fast, so this
-dataset is *modelled* on public sources rather than scraped:
-
-- **Kaggle** — “Mumbai House Prices” / “House Prices in Mumbai”
-- **Published medians** — 99acres, MagicBricks and Knight Frank India
-  (Mumbai ₹/sqft by locality, 2023–2025)
-- **IGR Maharashtra registration trends** — ~5–7% annual growth, 2020 dip
-
-Base 2025 ₹/sqft used in the generator (see `generate_data.py`):
-Malabar Hill ~₹52,000 · Colaba ~₹42,000 · Worli / Bandra West ~₹36,000 ·
-Juhu ~₹31,000 · Dadar / Santacruz ~₹26–27,000 · Andheri West ~₹21,000 ·
-Powai / Chembur ~₹17–18,000 · Thane West ~₹12,200.
-
-> ⚠️ This is a **learning / demo dataset, not live listings** and not
-> investment advice. Prices are approximations.
+The [generator](generate_data.py) uses locality-specific prices, property attributes and year effects to create listings for 2019–2025. These assumptions are part of the exercise. The repository contains no independent transaction data to validate them.
 
 ### Regenerate the data
+
+Run this only in a disposable working copy. It writes to the same path as the sample CSV.
+
 
 ```bash
 python generate_data.py
 # -> data/mumbai_real_estate.csv
 ```
 
-### Swap in real data
+### Adapting another dataset
 
-Download a Kaggle Mumbai house-prices CSV, rename its columns to match
-`data/mumbai_real_estate.csv` (`locality, zone, latitude, longitude, year,
-month, bhk, bathrooms, area_sqft, floor, age_years, property_type,
-furnishing, price_inr, price_per_sqft`) and replace the file — `app.py`
-works unchanged.
-
----
+Work in a separate copy. Match all 16 columns in the CSV header, including a unique `listing_id` for the grouped counts. Check units, numeric types, missing coordinates and categories before running. The sidebar price slider spans ₹0.2–12 crore, so values outside that range will be excluded from charts.
 
 ## Project structure
 
