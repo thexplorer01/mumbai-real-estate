@@ -1,17 +1,12 @@
-# 🏙️ Mumbai Real Estate Trends
+# Mumbai real estate trends
 
-An end-to-end Python + Streamlit web app that analyses Mumbai property
-prices — with interactive filters, clean charts, a map, and a
-machine-learning price predictor.
+Explore 1,500 **synthetic** property listings across 20 localities in Streamlit. Use the filters to compare prices, inspect the map and export the rows behind a chart. A separate random forest estimates prices within this simulated dataset.
 
-**Live demo:** deploy it in ~10 minutes with the steps below (free on
-Streamlit Community Cloud).
+## A result you can check
 
-![Stack](https://img.shields.io/badge/Python-3.10%2B-blue)
-![Streamlit](https://img.shields.io/badge/Streamlit-1.36%2B-red)
-![Model](https://img.shields.io/badge/Model-RandomForest-green)
+Filter to **Bandra West**, **2 BHK** and **2023–2025**. The [included CSV](data/mumbai_real_estate.csv) has **19 matching rows** with a median of **₹31,902/sq ft** in `price_per_sqft`. Try removing the BHK filter and compare the sample sizes before interpreting the difference.
 
----
+The predictor trains on the full dataset, even when the charts show a smaller selection. Its test scores measure how well the model fits the generator's assumptions. They cannot establish accuracy for real transactions.
 
 ## What it does
 
@@ -27,42 +22,23 @@ year, price (₹ Cr).
 
 ---
 
-## Dataset — realistic, modelled, honest
+## Dataset and assumptions
 
-`data/mumbai_real_estate.csv` — **1,500 listings, 20 localities, 2019–2025**.
-
-Real listing sites block scraping and their data goes stale fast, so this
-dataset is *modelled* on public sources rather than scraped:
-
-- **Kaggle** — “Mumbai House Prices” / “House Prices in Mumbai”
-- **Published medians** — 99acres, MagicBricks and Knight Frank India
-  (Mumbai ₹/sqft by locality, 2023–2025)
-- **IGR Maharashtra registration trends** — ~5–7% annual growth, 2020 dip
-
-Base 2025 ₹/sqft used in the generator (see `generate_data.py`):
-Malabar Hill ~₹52,000 · Colaba ~₹42,000 · Worli / Bandra West ~₹36,000 ·
-Juhu ~₹31,000 · Dadar / Santacruz ~₹26–27,000 · Andheri West ~₹21,000 ·
-Powai / Chembur ~₹17–18,000 · Thane West ~₹12,200.
-
-> ⚠️ This is a **learning / demo dataset, not live listings** and not
-> investment advice. Prices are approximations.
+The [generator](generate_data.py) uses locality-specific prices, property attributes and year effects to create listings for 2019–2025. These assumptions are part of the exercise. The repository contains no independent transaction data to validate them.
 
 ### Regenerate the data
+
+Run this only in a disposable working copy. It writes to the same path as the sample CSV.
+
 
 ```bash
 python generate_data.py
 # -> data/mumbai_real_estate.csv
 ```
 
-### Swap in real data
+### Adapting another dataset
 
-Download a Kaggle Mumbai house-prices CSV, rename its columns to match
-`data/mumbai_real_estate.csv` (`locality, zone, latitude, longitude, year,
-month, bhk, bathrooms, area_sqft, floor, age_years, property_type,
-furnishing, price_inr, price_per_sqft`) and replace the file — `app.py`
-works unchanged.
-
----
+Work in a separate copy. Match all 16 columns in the CSV header, including a unique `listing_id` for the grouped counts. Check units, numeric types, missing coordinates and categories before running. The sidebar price slider spans ₹0.2–12 crore, so values outside that range will be excluded from charts.
 
 ## Project structure
 
@@ -111,44 +87,9 @@ streamlit run app.py
 # -> open http://localhost:8501 in your browser
 ```
 
-### Verified locally (2026-11-18)
+## Optional deployment
 
-- `python -m py_compile app.py generate_data.py` — OK
-- Data: 1,500 rows, 20 localities, 2019–2025, 0 nulls; median ₹1.78 Cr
-- Model (Random Forest, 200 trees, 80/20 split): **R² = 0.922, MAE = ₹0.29 Cr**
-- Sample check: Andheri West, 2 BHK, 950 sqft, 5 yrs old → **₹1.71 Cr**
-- `streamlit run app.py` (Streamlit 1.67.0) — serves **HTTP 200** on localhost
-
----
-
-## Deploy to a live URL (free, ~10 min)
-
-### Option A — Streamlit Community Cloud (recommended)
-
-1. Create a GitHub repo, e.g. `mumbai-real-estate`, and push this folder:
-   ```bash
-   git init
-   git add .
-   git commit -m "Mumbai real estate Streamlit app"
-   git branch -M main
-   git remote add origin https://github.com/<your-username>/mumbai-real-estate.git
-   git push -u origin main
-   ```
-2. Go to **[share.streamlit.io](https://share.streamlit.io)** → sign in with GitHub → **Create app**.
-3. Pick repo `mumbai-real-estate`, branch `main`, main file `app.py` → **Deploy**.
-4. Wait 2–3 minutes. You get a live URL like:
-   `https://mumbai-real-estate-<your-username>.streamlit.app`
-5. Share that link — anyone can open it, no login needed.
-
-> If deploy fails, check the Cloud logs: 99% of the time it is a missing
-> package in `requirements.txt` or a wrong main-file path.
-
-### Option B — Hugging Face Spaces (alternative, also free)
-
-1. huggingface.co → New Space → SDK: **Streamlit** → upload these files.
-2. It builds automatically and gives you a `*.hf.space` URL.
-
----
+For Streamlit Community Cloud, select `thexplorer01/mumbai-real-estate`, branch `main` and entry point `app.py` after review. Keep the CSV and requirements file in their existing locations.
 
 ## Try these first
 
@@ -167,4 +108,4 @@ streamlit run app.py
 
 ## Licence
 
-MIT — free to use, modify and share for learning.
+This project is marked MIT in the original README. A standalone license file is still missing.
